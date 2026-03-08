@@ -1,0 +1,8 @@
+services:
+  logger.channel.views_csv_source:
+    parent: logger.channel_base
+    arguments: ['views_csv_source']
+
+  views_csv_source.connection:
+    class: Drupal\views_csv_source\Query\Connection
+    arguments: ['@cache.default', '@http_client', '@datetime.time', '@event_dispatcher', '@config.factory', '@logger.factory']

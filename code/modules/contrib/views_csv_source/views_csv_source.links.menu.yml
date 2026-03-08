@@ -1,0 +1,5 @@
+views_csv_source.admin:
+  title: 'Views CSV Source'
+  description: 'Settings of Views CSV Source'
+  parent: system.admin_config_ui
+  route_name: views_csv_source.settings

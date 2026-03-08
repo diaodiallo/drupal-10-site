@@ -1,0 +1,5 @@
+views-admin:
+  js:
+    js/views-admin.js: {}
+  dependencies:
+    - views_ui/views_ui.admin

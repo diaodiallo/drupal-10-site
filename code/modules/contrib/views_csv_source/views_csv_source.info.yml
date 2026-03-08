@@ -1,0 +1,13 @@
+name: 'Views CSV Source'
+description: 'Adds a Views backend to query comma-separated values (CSV) files.'
+type: module
+package: Views
+core_version_requirement: ^8.8 || ^9 || ^10 || ^11
+configure: views_csv_source.settings
+dependencies:
+  - drupal:views
+
+# Information added by Drupal.org packaging script on 2025-02-04
+version: '1.0.9'
+project: 'views_csv_source'
+datestamp: 1738696408

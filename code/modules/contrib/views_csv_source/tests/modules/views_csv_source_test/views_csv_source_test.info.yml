@@ -1,0 +1,12 @@
+name: 'Views CSV Source test'
+type: module
+description: 'Provides functionality for testing the views_csv_source module.'
+package: Testing
+core_version_requirement: ^8.8 || ^9 || ^10 || ^11
+dependencies:
+  - views_csv_source:views_csv_source
+
+# Information added by Drupal.org packaging script on 2025-02-04
+version: '1.0.9'
+project: 'views_csv_source'
+datestamp: 1738696408

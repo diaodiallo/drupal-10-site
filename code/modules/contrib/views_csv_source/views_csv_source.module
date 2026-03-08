@@ -1,0 +1,23 @@
+<?php
+
+/**
+ * @file
+ * Implement various hooks needed by the views_csv_source module.
+ */
+
+use Drupal\views\ViewEntityInterface;
+
+/**
+ * Implements hook_ENTITY_TYPE_presave() for type "view".
+ */
+function views_csv_source_view_presave(ViewEntityInterface $view) {
+  if ($view->get('base_table') == 'csv') {
+    $displays = $view->get('display');
+    foreach ($displays as $id => $display) {
+      if (($display['display_options']['query']['type'] ?? '') === 'views_query') {
+        $displays[$id]['display_options']['query']['type'] = 'views_csv_source_query';
+      }
+    }
+    $view->set('display', $displays);
+  }
+}

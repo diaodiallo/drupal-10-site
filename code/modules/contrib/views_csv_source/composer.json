@@ -1,0 +1,28 @@
+{
+  "name": "drupal/views_csv_source",
+  "description": "Views CSV Source is an extension of views module to work with CS data.",
+  "type": "drupal-module",
+  "license": "GPL-2.0-or-later",
+  "keywords": ["Drupal"],
+  "homepage": "https://www.drupal.org/project/views_csv_source",
+  "authors": [
+    {
+      "name": "Daniel Cothran (andileco)",
+      "homepage": "https://www.drupal.org/u/andileco",
+      "role": "Maintainer"
+    },
+    {
+      "name": "Nia Kathoni (nikathone)",
+      "homepage": "https://www.drupal.org/u/nikathone",
+      "role": "Maintainer"
+    }
+  ],
+  "minimum-stability": "dev",
+  "support": {
+    "issues": "https://www.drupal.org/project/issues/views_csv_source",
+    "source": "https://git.drupalcode.org/project/views_csv_source"
+  },
+  "require": {
+      "league/csv": "^9.15"
+  }
+}

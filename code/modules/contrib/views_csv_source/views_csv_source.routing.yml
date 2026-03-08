@@ -1,0 +1,7 @@
+views_csv_source.settings:
+  path: '/admin/config/user-interface/views-csv-source-settings'
+  defaults:
+    _form: '\Drupal\views_csv_source\Form\ViewsCsvSourceSettingsForm'
+    _title: 'Views CSV Source Configuration'
+  requirements:
+    _permission: 'administer site configuration'

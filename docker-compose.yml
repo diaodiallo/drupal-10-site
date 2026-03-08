@@ -1,0 +1,59 @@
+version: "3.8"
+services:
+  db:
+    image: mariadb:10.6
+    container_name: d10charts_db
+    restart: always
+    environment:
+      MYSQL_DATABASE: drupal
+      MYSQL_USER: drupal
+      MYSQL_PASSWORD: drupal
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      - db_data:/var/lib/mysql
+    ports:
+      - "3307:3306"
+    networks:
+      - drupal_net
+
+  drupal:
+    image: drupal:10
+    container_name: d10charts_app
+    restart: always
+    build: .
+    ports:
+      - "8082:80"
+      - "2222:22"
+    depends_on:
+      - db
+    environment:
+      DRUPAL_DATABASE_HOST: db
+      DRUPAL_DATABASE_NAME: drupal
+      DRUPAL_DATABASE_USER: drupal
+      DRUPAL_DATABASE_PASSWORD: drupal
+    volumes:
+      - ./code:/var/www/html
+    networks:
+      - drupal_net
+    command: >
+      bash -c "mkdir -p /var/www/html &&
+               chown -R www-data:www-data /var/www/html &&
+               chmod -R 755 /var/www/html &&
+               apache2-foreground"
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: d10charts_phpmyadmin
+    restart: always
+    ports:
+      - "8083:80"
+    environment:
+      PMA_HOST: db
+      MYSQL_ROOT_PASSWORD: root
+
+volumes:
+  db_data:
+
+networks:
+  drupal_net:
+    driver: bridge
